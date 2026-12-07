@@ -146,3 +146,9 @@ The fictional stationery data is original synthetic sample data. The application
 In a 15-minute slot: show one product entered in Streamlit, its API result, its stored record and recommendation; explain the rule and its boundary case; point to the pure rule, `InventoryService` and procedural replacement steps; summarize tests, CI bug fix and the one real cloud trial; explain one design decision. Be ready to change a parameter or investigate an invalid input and verify the outcome.
 
 Email the GitHub, Streamlit and Render links to the instructor at least **three days before** the presentation and keep them accessible. The course schedule places presentation in week 13, with possible additional online slots at the start of the examination period.
+### CI bug fix
+- Failed run: [tests #3](https://github.com/2641036063sxt-cyber/inventory-course-project2/actions)
+- Problem: At the reorder point, the test expected a reorder but the code returned false.
+- Cause: `on_hand <= trigger` was temporarily changed to `on_hand < trigger`.
+- Fix: Restored `<=`.
+- Successful run: [tests #4](https://github.com/2641036063sxt-cyber/inventory-course-project2/actions)
