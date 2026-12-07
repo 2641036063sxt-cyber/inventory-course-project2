@@ -24,6 +24,6 @@ def recommend_reorder(
         if isinstance(value, bool) or not isinstance(value, int) or value < 0:
             raise ValueError(f"{label} must be a non-negative integer")
     trigger = ceil(daily_demand * lead_days) + safety_stock
-    needs_reorder = on_hand <= trigger
+    needs_reorder = on_hand < trigger
     target = ceil(daily_demand * (lead_days + review_days)) + safety_stock
     return Recommendation(trigger, max(0, target - on_hand) if needs_reorder else 0, needs_reorder)
